@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import './App.css'
+import { AuthPage } from './components/AuthPage'
 import { CartPage } from './components/CartPage'
 import { DiseaseDetailPage } from './components/DiseaseDetailPage'
 import { DiseasesDirectoryPage } from './components/DiseasesDirectoryPage'
@@ -17,6 +18,8 @@ type AppRoute =
   | { page: 'cart' }
   | { page: 'diseases' }
   | { page: 'disease'; slug: string }
+  | { page: 'login' }
+  | { page: 'register' }
 
 type CartItem = {
   medicineId: number
@@ -29,6 +32,10 @@ function getCurrentRoute(): AppRoute {
 
   if (normalizedHash === '/' || normalizedHash === '') {
     return { page: 'home' }
+  }
+
+  if (normalizedHash === '/login') {
+    return { page: 'login' }
   }
 
   if (normalizedHash === '/medicines') {
@@ -55,6 +62,10 @@ function getCurrentRoute(): AppRoute {
       page: 'disease',
       slug: normalizedHash.replace('/diseases/', ''),
     }
+  }
+
+  if (normalizedHash === '/register') {
+    return { page: 'register' }
   }
 
   return { page: 'home' }
@@ -137,7 +148,9 @@ function App() {
 
   let content = <HomePage diseases={diseaseDirectory} medicines={medicineCatalog} />
 
-  if (route.page === 'medicines') {
+  if (route.page === 'login') {
+    content = <AuthPage mode="login" />
+  } else if (route.page === 'medicines') {
     content = <MedicinesPage medicines={medicineCatalog} />
   } else if (route.page === 'medicine' && activeMedicine) {
     content = (
@@ -163,6 +176,8 @@ function App() {
     content = (
       <DiseaseDetailPage disease={activeDisease} diseases={diseaseDirectory} />
     )
+  } else if (route.page === 'register') {
+    content = <AuthPage mode="register" />
   }
 
   return (
@@ -187,6 +202,9 @@ function App() {
                 <a href="#/">Home</a>
               </li>
               <li>
+                <a href="#/login">Login</a>
+              </li>
+              <li>
                 <a href="#/medicines">Medicines</a>
               </li>
               <li>
@@ -194,6 +212,9 @@ function App() {
               </li>
               <li>
                 <a href="#/diseases">Diseases</a>
+              </li>
+              <li>
+                <a href="#/register">Register</a>
               </li>
             </ul>
           </nav>

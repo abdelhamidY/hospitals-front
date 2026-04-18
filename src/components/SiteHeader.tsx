@@ -61,6 +61,14 @@ export function SiteHeader({
             Store
           </a>
           <a
+            aria-current={activePath === '/login' ? 'page' : undefined}
+            className={activePath === '/login' ? 'is-active' : undefined}
+            href="#/login"
+            title="Login"
+          >
+            Sign In
+          </a>
+          <a
             aria-current={
               activePath === '/diseases' || activePath.startsWith('/diseases/')
                 ? 'page'
@@ -83,6 +91,16 @@ export function SiteHeader({
             title="Cart"
           >
             {cartCount > 0 ? `Cart ${cartCount}` : 'Cart'}
+          </a>
+          <a
+            aria-current={activePath === '/register' ? 'page' : undefined}
+            className={`site-nav__register-link ${
+              activePath === '/register' ? 'is-active' : ''
+            }`.trim()}
+            href="#/register"
+            title="Register"
+          >
+            Join
           </a>
         </nav>
       </div>
